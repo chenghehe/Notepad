@@ -1,0 +1,19 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+
+## Visual Studio
+.vs/
+*.sln.docstates
+
+## IDE
+.idea/
+*.sublime*
+
+## OS
+Thumbs.db
+.DS_Store
