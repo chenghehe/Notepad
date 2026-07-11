@@ -1,38 +1,42 @@
-# Notepad
+<div align="right">
+  <a href="README.zh-CN.md">🇨🇳 中文</a> | <b>🌐 English</b>
+</div>
 
-一个基于 **.NET MAUI** 构建的跨平台笔记应用，支持富媒体附件、分类管理和全文搜索。
+<h1 align="center">Notepad</h1>
 
-## ✨ 功能特性
+<p align="center">A cross-platform notes app built with <strong>.NET MAUI</strong>, supporting rich media attachments, category management, and full-text search.</p>
 
-- **笔记管理** — 创建、编辑、删除笔记，支持置顶
-- **分类系统** — 自定义分类（默认/个人/工作/学习/生活/旅行），分类内笔记自动迁移
-- **全文搜索** — 按标题和正文内容搜索笔记，支持按分类筛选
-- **媒体附件** — 支持插入图片和视频，自动复制到应用沙盒目录管理
-- **YAML 持久化** — 基于 YAML 文件存储，数据结构清晰，方便查看和备份
-- **暗色模式** — 支持浅色/深色主题自适应
-- **触摸优化** — 左滑删除、快捷菜单、FAB 新建按钮
+## ✨ Features
 
-## 🖥️ 支持平台
+- **Note Management** — Create, edit, delete notes with pin-to-top support
+- **Category System** — Custom categories (Default / Personal / Work / Study / Life / Travel), auto-migration of notes within categories
+- **Full-Text Search** — Search notes by title and body content, filter by category
+- **Media Attachments** — Insert images and videos, auto-copied to app sandbox directory
+- **YAML Persistence** — YAML-based file storage, clear data structure, easy to view and backup
+- **Dark Mode** — Light / Dark theme auto-adaptation
+- **Touch Optimized** — Swipe-to-delete, context menu, FAB new-note button
 
-| 平台 | 支持情况 |
-|------|---------|
-| Windows | ✅ |
-| Android | ✅ |
-| iOS | ✅ |
+## 🖥️ Supported Platforms
+
+| Platform | Status |
+|----------|--------|
+| Windows  | ✅ |
+| Android  | ✅ |
+| iOS      | ✅ |
 | macOS (Mac Catalyst) | ✅ |
 
-## 🚀 开始使用
+## 🚀 Getting Started
 
-### 前置条件
+### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- MAUI 工作负载
+- MAUI workload
 
 ```bash
 dotnet workload install maui
 ```
 
-### 运行
+### Run
 
 ```bash
 # Windows
@@ -44,34 +48,34 @@ dotnet build -f net10.0-android
 dotnet run -f net10.0-android
 ```
 
-## 🏗️ 项目结构
+## 🏗️ Project Structure
 
 ```
 Notepad/
-├── Models/              # 数据模型
-│   ├── Note.cs          # 笔记模型
-│   └── MediaAttachment.cs  # 媒体附件模型
-├── Services/            # 业务服务
-│   └── YamlNoteService.cs  # YAML 存储服务（CRUD、搜索、分类管理）
-├── ViewModels/          # MVVM ViewModel
-│   ├── MainViewModel.cs           # 主页逻辑
-│   ├── NoteEditorViewModel.cs     # 编辑页逻辑
-│   └── CategoryManageViewModel.cs # 分类管理逻辑
-├── Views/               # XAML 页面
-│   ├── MainPage.xaml             # 笔记列表主页
-│   ├── NoteEditorPage.xaml       # 笔记编辑器
-│   └── CategoryManagePage.xaml   # 分类管理
-├── Resources/           # 图标、字体、样式等资源
-└── Platforms/           # 各平台特定代码
+├── Models/                  # Data models
+│   ├── Note.cs              # Note model
+│   └── MediaAttachment.cs   # Media attachment model
+├── Services/                # Business services
+│   └── YamlNoteService.cs   # YAML storage service (CRUD, search, category mgmt)
+├── ViewModels/              # MVVM ViewModels
+│   ├── MainViewModel.cs           # Main page logic
+│   ├── NoteEditorViewModel.cs     # Editor page logic
+│   └── CategoryManageViewModel.cs # Category management logic
+├── Views/                   # XAML pages
+│   ├── MainPage.xaml             # Note list main page
+│   ├── NoteEditorPage.xaml       # Note editor
+│   └── CategoryManagePage.xaml   # Category management
+├── Resources/               # Icons, fonts, styles, etc.
+└── Platforms/               # Platform-specific code
 ```
 
-## 🛠️ 技术栈
+## 🛠️ Tech Stack
 
-- **.NET 10** — 最新 .NET 版本
-- **MAUI** — 跨平台 UI 框架
-- **CommunityToolkit.Mvvm** — MVVM 源生成器
-- **YamlDotNet** — YAML 序列化/反序列化
+- **.NET 10** — Latest .NET version
+- **MAUI** — Cross-platform UI framework
+- **CommunityToolkit.Mvvm** — MVVM source generators
+- **YamlDotNet** — YAML serialization / deserialization
 
-## 📄 许可证
+## 📄 License
 
 MIT
