@@ -1,8 +1,8 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Notepad.Models;
 using Notepad.Services;
+using System.Collections.ObjectModel;
 
 namespace Notepad.ViewModels;
 
@@ -96,47 +96,107 @@ public partial class NoteEditorViewModel : ObservableObject
 
     // ==================== 媒体附件命令 ====================
 
+    /// <summary>
+    /// 弹出附件选择菜单，拍照 / 相册 / 视频 / 取消
+    /// </summary>
     [RelayCommand]
-    private async Task AddImageAsync()
+    private async Task AddMediaAsync()
     {
-        try
-        {
-            var result = await FilePicker.Default.PickAsync(new PickOptions
-            {
-                PickerTitle = "选择图片",
-                FileTypes = FilePickerFileType.Images
-            });
+        var action = await Shell.Current.DisplayActionSheetAsync(
+            "添加附件", "取消", null,
+            "📷 拍照", "🖼️ 从相册选择图片",
+            "🎬 录制视频", "🎞️ 从相册选择视频");
 
-            if (result is null) return;
-
-            var att = await _noteService.CopyMediaFileAsync(CurrentId, result.FullPath, MediaType.Image);
-            Attachments.Add(att);
-        }
-        catch (Exception ex)
+        switch (action)
         {
-            await Shell.Current.DisplayAlertAsync("错误", $"添加图片失败：{ex.Message}", "确定");
+            case "📷 拍照":
+                await CapturePhotoAsync();
+                break;
+            case "🖼️ 从相册选择图片":
+                await PickImageAsync();
+                break;
+            case "🎬 录制视频":
+                await CaptureVideoAsync();
+                break;
+            case "🎞️ 从相册选择视频":
+                await PickVideoAsync();
+                break;
         }
     }
 
-    [RelayCommand]
-    private async Task AddVideoAsync()
+    private async Task CapturePhotoAsync()
     {
         try
         {
-            var result = await FilePicker.Default.PickAsync(new PickOptions
+            if (!MediaPicker.Default.IsCaptureSupported)
             {
-                PickerTitle = "选择视频",
-                FileTypes = FilePickerFileType.Videos
-            });
-
-            if (result is null) return;
-
-            var att = await _noteService.CopyMediaFileAsync(CurrentId, result.FullPath, MediaType.Video);
+                await Shell.Current.DisplayAlertAsync("提示", "此设备不支持拍照", "确定");
+                return;
+            }
+            var photo = await MediaPicker.Default.CapturePhotoAsync();
+            if (photo is null) return;
+            var att = await _noteService.CopyMediaFileAsync(CurrentId, photo.FullPath, MediaType.Image);
             Attachments.Add(att);
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlertAsync("错误", $"添加视频失败：{ex.Message}", "确定");
+            await Shell.Current.DisplayAlertAsync("错误", $"拍照失败：{ex.Message}", "确定");
+        }
+    }
+
+    private async Task CaptureVideoAsync()
+    {
+        try
+        {
+            if (!MediaPicker.Default.IsCaptureSupported)
+            {
+                await Shell.Current.DisplayAlertAsync("提示", "此设备不支持录制视频", "确定");
+                return;
+            }
+            var video = await MediaPicker.Default.CaptureVideoAsync();
+            if (video is null) return;
+            var att = await _noteService.CopyMediaFileAsync(CurrentId, video.FullPath, MediaType.Video);
+            Attachments.Add(att);
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlertAsync("错误", $"录制视频失败：{ex.Message}", "确定");
+        }
+    }
+
+    private async Task PickImageAsync()
+    {
+        try
+        {
+            var results = await MediaPicker.Default.PickPhotosAsync();
+            if (results is null) return;
+            foreach (var result in results)
+            {
+                var att = await _noteService.CopyMediaFileAsync(CurrentId, result.FullPath, MediaType.Image);
+                Attachments.Add(att);
+            }
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlertAsync("错误", $"选择图片失败：{ex.Message}", "确定");
+        }
+    }
+
+    private async Task PickVideoAsync()
+    {
+        try
+        {
+            var results = await MediaPicker.Default.PickVideosAsync();
+            if (results is null) return;
+            foreach (var result in results)
+            {
+                var att = await _noteService.CopyMediaFileAsync(CurrentId, result.FullPath, MediaType.Video);
+                Attachments.Add(att);
+            }
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlertAsync("错误", $"选择视频失败：{ex.Message}", "确定");
         }
     }
 

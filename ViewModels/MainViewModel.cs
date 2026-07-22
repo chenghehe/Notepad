@@ -15,8 +15,8 @@ public partial class MainViewModel : ObservableObject
 
     private bool _isRefreshing;
 
-    /// <summary>所有分类（含"全部"选项）</summary>
-    public ObservableCollection<string> CategoryFilters { get; } = [];
+    /// <summary>所有分类筛选标签（含"全部"选项）</summary>
+    public ObservableCollection<CategoryFilterItem> CategoryFilters { get; } = [];
 
     /// <summary>当前显示的笔记列表</summary>
     [ObservableProperty]
@@ -42,16 +42,37 @@ public partial class MainViewModel : ObservableObject
     /// </summary>
     private void RefreshCategoryFilters()
     {
-        // 先比对差异，避免不必要的 Clear 触发连锁反应
         var expected = new List<string> { "全部" };
         expected.AddRange(_noteService.Categories);
 
-        if (CategoryFilters.SequenceEqual(expected))
+        // 如果数量或顺序变了，整体重建
+        var current = CategoryFilters.Select(f => f.Name).ToList();
+        if (!current.SequenceEqual(expected))
+        {
+            CategoryFilters.Clear();
+            foreach (var name in expected)
+                CategoryFilters.Add(new CategoryFilterItem { Name = name });
+        }
+
+        // 更新选中状态
+        foreach (var item in CategoryFilters)
+            item.IsSelected = item.Name == SelectedCategory;
+    }
+
+    /// <summary>
+    /// 点击分类筛选标签时调用
+    /// </summary>
+    [RelayCommand]
+    private void SelectCategory(string categoryName)
+    {
+        if (string.IsNullOrEmpty(categoryName))
             return;
 
-        CategoryFilters.Clear();
-        foreach (var item in expected)
-            CategoryFilters.Add(item);
+        SelectedCategory = categoryName;
+
+        // 更新 UI 选中状态
+        foreach (var item in CategoryFilters)
+            item.IsSelected = item.Name == categoryName;
     }
 
     /// <summary>
